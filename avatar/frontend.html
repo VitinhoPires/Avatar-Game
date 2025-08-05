@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Avatar Aleatório</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; margin-top: 40px; }
+        #avatar { width: 150px; height: 150px; margin: 20px auto; display: block; }
+        #info { background: #fff; padding: 20px; border-radius: 8px; display: inline-block; box-shadow: 0 2px 8px #0001; }
+        button { padding: 10px 20px; font-size: 16px; border-radius: 5px; border: none; background: #007bff; color: #fff; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Gerador de Avatar Aleatório</h1>
+    <button onclick="gerarPerfil()">Gerar Perfil</button>
+    <div id="info" style="margin-top:30px; display:none;">
+        <div id="carta" style="padding:20px; border-radius:16px; box-shadow:0 2px 12px #0002; max-width:350px; margin:auto;">
+            <img id="avatar" src="" alt="Avatar Aleatório"/>
+            <h2 id="nome"></h2>
+            <p id="pais"></p>
+            <p id="genero"></p>
+            <p id="historia"></p>
+            <hr/>
+            <p><b>Nível de Habilidade:</b> <span id="nivel_habilidade"></span></p>
+            <p><b>Nível de Poder:</b> <span id="nivel_poder"></span></p>
+        </div>
+    </div>
+    <h2>Probabilidade de cada carta</h2>
+    <table style="margin: 0 auto 30px auto; border-collapse: collapse; font-size: 16px;">
+        <tr><th style='padding:6px 16px; border:1px solid #ccc;'>Nível</th><th style='padding:6px 16px; border:1px solid #ccc;'>Cor</th><th style='padding:6px 16px; border:1px solid #ccc;'>Chance</th></tr>
+        <tr><td style='border:1px solid #ccc;'>1</td><td style='background:#b0b0b0; color:#222; border:1px solid #ccc;'>Cinza</td><td style='border:1px solid #ccc;'>50%</td></tr>
+        <tr><td style='border:1px solid #ccc;'>2</td><td style='background:#3498db; color:#fff; border:1px solid #ccc;'>Azul</td><td style='border:1px solid #ccc;'>30%</td></tr>
+        <tr><td style='border:1px solid #ccc;'>3</td><td style='background:#27ae60; color:#fff; border:1px solid #ccc;'>Verde</td><td style='border:1px solid #ccc;'>10%</td></tr>
+        <tr><td style='border:1px solid #ccc;'>4</td><td style='background:#8e44ad; color:#fff; border:1px solid #ccc;'>Roxo</td><td style='border:1px solid #ccc;'>9%</td></tr>
+        <tr><td style='border:1px solid #ccc;'>5</td><td style='background:#f1c40f; color:#222; border:1px solid #ccc;'>Dourado</td><td style='border:1px solid #ccc;'>1%</td></tr>
+    </table>
+    <script>
+        function corPorHabilidade(nivel) {
+            switch(nivel) {
+                case 1: return '#b0b0b0'; // cinza
+                case 2: return '#3498db'; // azul
+                case 3: return '#27ae60'; // verde
+                case 4: return '#8e44ad'; // roxo
+                case 5: return '#f1c40f'; // dourado
+                default: return '#fff';
+            }
+        }
+        async function gerarPerfil() {
+            const resp = await fetch('http://127.0.0.1:5000/perfil');
+            const data = await resp.json();
+            document.getElementById('avatar').src = data.avatar_url;
+            document.getElementById('nome').innerText = data.nome;
+            document.getElementById('pais').innerText = 'País: ' + data.pais;
+            document.getElementById('genero').innerText = 'Gênero: ' + (data.genero === 'male' ? 'Masculino' : 'Feminino');
+            document.getElementById('historia').innerText = data.historia;
+            document.getElementById('nivel_habilidade').innerText = data.nivel_habilidade;
+            document.getElementById('nivel_poder').innerText = data.nivel_poder;
+            document.getElementById('carta').style.background = corPorHabilidade(data.nivel_habilidade);
+            document.getElementById('info').style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html> 
